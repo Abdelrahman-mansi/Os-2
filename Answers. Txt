@@ -1,0 +1,53 @@
+OS-Assignment 2
+-----------------------------------
+1-fork
+ makes one process become two processes.
+
+Code:
+#include <stdio.h>
+#include <unistd.h>
+int main() {
+pid_t pid = fork();
+if (pid == 0) {
+printf("This is the child process. PID: %d\n", getpid());
+} else if (pid > 0) {
+printf("This is the parent process. PID: %d\n", getpid());
+} else {
+printf("Fork failed!\n");
+}
+return 0;
+}
+---------------------------------------------------------------------------------------------------
+2-Linker
+ puts all files together to make one program.
+
+Code file1.c:
+#include <stdio.h>
+void hello() {
+printf("Hello from file1!\n");
+}
+
+Code file2.c:
+void hello();
+int main() {
+hello();
+return 0;
+}
+
+Command:
+gcc file1.c file2.c -o output_program
+./output_program
+---------------------------------------------------------------------------------------------------------
+3. Loader
+ puts program in memory and starts it.
+
+Code:
+#include <stdio.h>
+int main() {
+printf("This is a simple program.\n");
+return 0;
+}
+
+Command:
+gcc simple_program.c -o simple_program
+ldd simple_program
